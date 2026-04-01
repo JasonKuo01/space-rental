@@ -1,0 +1,15 @@
+# 本機環境變數（含金鑰，勿提交）
+.env.local
+.env*.local
+
+# Next.js
+.next/
+out/
+
+# 依賴
+node_modules/
+
+# 日誌與系統檔
+*.log
+.DS_Store
+Thumbs.db
