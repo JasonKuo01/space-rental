@@ -1,45 +1,35 @@
 import type { Config } from 'tailwindcss'
+import typography from '@tailwindcss/typography'
 
 const config: Config = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
+    container: { center: true, padding: { DEFAULT: '1.25rem', lg: '2rem' }, screens: { '2xl': '1280px' } },
     extend: {
       colors: {
-        brand: {
-          50:  '#fdf6f0',
-          100: '#faeade',
-          200: '#f5d0b5',
-          300: '#ecaa7e',
-          400: '#e2814a',
-          500: '#d96228',
-          600: '#c44d1d',
-          700: '#a33a18',
-          800: '#83301a',
-          900: '#6a2918',
-          950: '#3a130a',
-        },
-        warm: {
-          50:  '#faf8f5',
-          100: '#f5f0ea',
-          200: '#e8ddd0',
-          300: '#d4c3ab',
-          400: '#bda283',
-          500: '#a8876a',
-          600: '#8f6e55',
-          700: '#745847',
-          800: '#5e483c',
-          900: '#4e3c34',
-        },
+        gold: { DEFAULT: '#CBB528', dark: '#A8951C', light: '#E3D57A' },
+        obsidian: { DEFAULT: '#17110C', soft: '#2A221B' },
+        cream: { DEFAULT: '#F7F0DF', dark: '#EFE5CC' },
+        terracotta: { DEFAULT: '#8C4836', light: '#B0675282' },
+        sand: '#E9E4D9',
+        ink: '#3A3731',
+        border: '#E2DCCD',
+        ring: '#CBB528',
+        background: '#FFFDF8',
+        foreground: '#17110C',
+        muted: { DEFAULT: '#F3EEE3', foreground: '#6B655A' },
+        destructive: { DEFAULT: '#B3261E', foreground: '#FFFFFF' },
+        success: '#2F6B3F',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
+      fontSize: { base: ['1.0625rem', { lineHeight: '1.8' }] },
+      borderRadius: { lg: '0.75rem', md: '0.5rem', sm: '0.375rem' },
+      boxShadow: { soft: '0 8px 30px -12px rgba(23,17,12,0.18)' },
     },
   },
-  plugins: [],
+  plugins: [typography],
 }
 export default config
